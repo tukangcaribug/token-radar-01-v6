@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v6</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>TOKEN RADAR <span class="v">v6</span></h1>
+    <p class="sub">Which pre-token protocol is worth farming next — priced from the snapshot, not from a list of names.</p>
+    <p class="meta" id="snapLine"></p>
+  </div>
+  <nav class="tabs">
+    <button id="tabBoard" class="tab on">Board</button>
+    <button id="tabMethod" class="tab">Method</button>
+  </nav>
+</header>
+
+<section id="kpis" class="kpis"></section>
+<section id="ledger" class="ledger"></section>
+
+<section id="boardView">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Filter by name or category…" aria-label="Filter by name or category">
+    <select id="verdict" aria-label="Filter by verdict">
+      <option value="">All verdicts</option>
+      <option value="F">FARM</option>
+      <option value="M">MARGINAL</option>
+      <option value="T">THIN</option>
+      <option value="S">SKIP</option>
+      <option value="L">Already launched</option>
+    </select>
+    <label class="chk"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+    <select id="sort" aria-label="Sort by">
+      <option value="comp">Sort: Composite score</option>
+      <option value="implied">Sort: Implied value</option>
+      <option value="launch">Sort: Launch value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="net">Sort: Net $/h</option>
+    </select>
+    <span class="whatif">
+      <label>Ticket <select id="ticket"><option value="1000">$1K</option><option value="5000">$5K</option><option value="10000" selected>$10K</option><option value="25000">$25K</option></select></label>
+      <label>Drop <select id="drop"><option value="0.07">7%</option><option value="0.10" selected>10%</option><option value="0.15">15%</option></select></label>
+      <label>T-bill <select id="tbill"><option value="0">0%</option><option value="0.04" selected>4%</option><option value="0.08">8%</option></select></label>
+    </span>
+  </div>
+  <p id="activeFilters" class="filters"></p>
+  <table class="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>TVL</th><th>Launch</th><th>Odds</th>
+      <th>Implied</th><th>P25–P75</th><th>Verdict</th><th>Net $/h</th><th>Score</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="pager"><button id="prev">‹ Prev</button><span id="pageInfo"></span><button id="next">Next ›</button></div>
+  <p id="checkStrip" class="check"></p>
+</section>
+
+<section id="detailView" class="detail" hidden></section>
+
+<section id="methodView" hidden>
+  <h2>Method — what the model is, and where it fails</h2>
+  <div id="methodBody"></div>
+</section>
+
+<footer>
+  <p>Snapshot: DefiLlama, as of <span id="asOf"></span>. The board's implied value is this entry's own claim, never make.fun's. A protocol "records no token" — the snapshot is not proof it has none. Odds marked "sourced" come from public evidence cited below, not from the snapshot, and cannot be validated from it.</p>
+</footer>
+<script src="steps.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
